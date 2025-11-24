@@ -1,15 +1,32 @@
-import { ModeToggle } from "./components/mode-toggle";
+import { createBrowserRouter } from "react-router";
+import { RouterProvider } from "react-router/dom";
+import Login from "./pages/Login";
 import { ThemeProvider } from "./components/theme-provider";
-import { Button } from "./components/ui/button";
+import Home from "./pages/Home";
+import AppLayout from "./components/AppLayout";
+
+const router = createBrowserRouter([
+    {
+        Component: AppLayout,
+        children: [
+            {
+                path: '/',
+                Component: Home
+            },
+        ]
+    },
+    {
+        path: 'auth',
+        Component: Login
+    }
+]);
 
 function App() {
 
     return (
-        <div className="flex w-full h-screen items-center justify-center">
-            <ThemeProvider defaultTheme="system" storageKey="vite-ui-theme">
-                <ModeToggle/>
-            </ThemeProvider>
-        </div>
+        <ThemeProvider defaultTheme="system">
+            <RouterProvider router={router}/>
+        </ThemeProvider>
     );
 }
 
