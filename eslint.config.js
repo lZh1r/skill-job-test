@@ -21,7 +21,8 @@ export default defineConfig([
             globals: globals.browser,
         },
         rules: {
-            "@/semi": "error"
+            "@/semi": "error",
+            "@typescript-eslint/no-non-null-assertion": "off"
         },
     },
 ]);
