@@ -1,7 +1,7 @@
 import type { RootLoaderData } from "@/types";
 import { Await, Link, useRouteLoaderData } from "react-router";
-import { CardContent } from "./ui/card";
-import { Badge } from "./ui/badge";
+import { CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 
 export default function InterviewsList() {
     

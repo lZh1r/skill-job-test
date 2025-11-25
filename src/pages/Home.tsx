@@ -1,5 +1,5 @@
-import MyInterviewsCard from "@/components/MyInterviewsCard";
-import MyRoleCard from "@/components/MyRoleCard";
+import MyInterviewsCard from "@/components/Home/MyInterviewsCard";
+import MyRoleCard from "@/components/Home/MyRoleCard";
 
 export default function Home() {
     
