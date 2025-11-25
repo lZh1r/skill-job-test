@@ -9,6 +9,7 @@ import type { LocalStorageEntry } from "./types";
 
 const router = createBrowserRouter([
     {
+        id: "root",
         Component: AppLayout,
         loader: () => {
             const localStorageEntry = localStorage.getItem('mock-app');

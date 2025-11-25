@@ -30,7 +30,8 @@ export default function Login() {
         if (success) {
             const userData: LocalStorageEntry = {
                 authorized: true,
-                email: values.email
+                email: values.email,
+                role: undefined
             };
             localStorage.setItem("mock-app", JSON.stringify(userData));
             navigate("/");

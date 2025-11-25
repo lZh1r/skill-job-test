@@ -6,4 +6,5 @@ export interface AuthData {
 export interface LocalStorageEntry {
     authorized: boolean
     email: string
+    role: string | undefined
 }
