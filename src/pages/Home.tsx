@@ -1,5 +1,5 @@
+import MyInterviewsCard from "@/components/MyInterviewsCard";
 import MyRoleCard from "@/components/MyRoleCard";
-import { Card } from "@/components/ui/card";
 
 export default function Home() {
     
@@ -9,9 +9,7 @@ export default function Home() {
                 <MyRoleCard/>
             </aside>
             <main className="col-span-2 row-span-2 md:grid grid-rows-subgrid">
-                <Card className="row-span-2">
-                    
-                </Card>
+                <MyInterviewsCard/>
             </main>
         </div>
     );
