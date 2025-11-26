@@ -8,6 +8,8 @@ import { redirect } from "react-router";
 import type { LocalStorageEntry } from "./types";
 import { getInterviewDetails, getInterviews } from "./api/interviews";
 import Interview from "./pages/Interview";
+import Skills from "./pages/Skills";
+import { getSkills } from "./api/skills";
 
 const router = createBrowserRouter([
     {
@@ -36,6 +38,14 @@ const router = createBrowserRouter([
                 Component: Interview,
                 loader: ({params}) => {
                     return {detailsPromise: getInterviewDetails(Number(params.id!))};
+                }
+            },
+            {
+                id: "skills",
+                path: "/skills",
+                Component: Skills,
+                loader: () => {
+                    return { skillsPromise: getSkills() };
                 }
             }
         ]

@@ -1,6 +1,6 @@
 import DetailsFallback from "@/components/Interview/DetailsFallback";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import type { InterviewLoaderData } from "@/types";
 import { Suspense } from "react";
 import { Await, useRouteLoaderData } from "react-router";

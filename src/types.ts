@@ -26,10 +26,15 @@ export interface Skill {
     name: string
     score?: number
     advice?: string
+    target?: number
 }
 
 export type InterviewDetails = Interview & {skills: Skill[]}
 
 export interface InterviewLoaderData {
     detailsPromise: Promise<undefined | InterviewDetails>
+}
+
+export interface SkillsLoaderData {
+    skillsPromise: Promise<Skill[]>
 }
