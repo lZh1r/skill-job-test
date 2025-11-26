@@ -21,3 +21,15 @@ export interface RootLoaderData {
     userData: LocalStorageEntry,
     interviewsPromise: Promise<Interview[]>
 }
+
+export interface Skill {
+    name: string
+    score?: number
+    advice?: string
+}
+
+export type InterviewDetails = Interview & {skills: Skill[]}
+
+export interface InterviewLoaderData {
+    detailsPromise: Promise<undefined | InterviewDetails>
+}

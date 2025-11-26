@@ -6,7 +6,8 @@ import Home from "./pages/Home";
 import AppLayout from "./components/AppLayout";
 import { redirect } from "react-router";
 import type { LocalStorageEntry } from "./types";
-import { getInterviews } from "./api/interviews";
+import { getInterviewDetails, getInterviews } from "./api/interviews";
+import Interview from "./pages/Interview";
 
 const router = createBrowserRouter([
     {
@@ -19,18 +20,24 @@ const router = createBrowserRouter([
                 const userData = JSON.parse(localStorageEntry) as LocalStorageEntry;
                 if (!userData.authorized) throw redirect('/auth');
                 const interviewsPromise = getInterviews();
-                return {userData, interviewsPromise};
-            } catch(_) {
+                return { userData, interviewsPromise };
+            } catch (_) {
                 throw redirect('/auth');
             }
-            
-            
         },
         children: [
             {
                 path: '/',
                 Component: Home
             },
+            {
+                id: "interview",
+                path: "/interview/:id",
+                Component: Interview,
+                loader: ({params}) => {
+                    return {detailsPromise: getInterviewDetails(Number(params.id!))};
+                }
+            }
         ]
     },
     {
